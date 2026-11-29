@@ -1,0 +1,41 @@
+{
+  "user": {
+    "name": "Emily",
+    "initials": "EC"
+  },
+  "term": "Spring 2027",
+  "courses": [
+    {
+      "id": "csci2254",
+      "code": "CSCI2254",
+      "title": "Web Application Development",
+      "professor": "Prof. Mira Yun",
+      "books": 1,
+      "notes": 18
+    },
+    {
+      "id": "math2210",
+      "code": "MATH2210",
+      "title": "Linear Algebra",
+      "professor": "Prof. Daniel Brennan",
+      "books": 1,
+      "notes": 25
+    },
+    {
+      "id": "econ1131",
+      "code": "ECON1131",
+      "title": "Principles of Microeconomics",
+      "professor": "Prof. Sarah Walsh",
+      "books": 2,
+      "notes": 40
+    },
+    {
+      "id": "phil1070",
+      "code": "PHIL1070",
+      "title": "Philosophy of the Person I",
+      "professor": "Prof. Thomas Kelly",
+      "books": 3,
+      "notes": 12
+    }
+  ]
+}
