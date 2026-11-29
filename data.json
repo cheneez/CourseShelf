@@ -9,33 +9,165 @@
       "id": "csci2254",
       "code": "CSCI2254",
       "title": "Web Application Development",
+      "department": "Computer Science",
       "professor": "Prof. Mira Yun",
+      "sections": 3,
+      "sectionLabel": "Prof. Mira Yun",
       "books": 1,
-      "notes": 18
+      "notes": 18,
+      "passItOn": 4,
+      "materials": [
+        {
+          "id": "webdev3",
+          "title": "Fundamentals of Web Development, 3rd Edition",
+          "authors": "Randy Connolly & Ricardo Hoar",
+          "publisher": "Pearson",
+          "needIt": "Used every week — 82% of past students (34 ratings)",
+          "library": {
+            "detail": "O'Neill · 2-hr loan",
+            "status": "1 of 2 available"
+          },
+          "used": {
+            "listings": 3,
+            "from": "Free"
+          },
+          "bookstore": {
+            "new": "$119 new",
+            "rental": "$58 rental"
+          }
+        }
+      ],
+      "freeResources": [
+        {
+          "title": "MDN Web Docs: JavaScript Guide",
+          "tag": "Recommended by Prof. Yun"
+        },
+        {
+          "title": "JavaScript.info DOM tutorial",
+          "tag": "Suggested by a student · approved"
+        }
+      ]
     },
     {
       "id": "math2210",
       "code": "MATH2210",
       "title": "Linear Algebra",
+      "department": "Mathematics",
       "professor": "Prof. Daniel Brennan",
+      "sections": 2,
+      "sectionLabel": "Prof. Daniel Brennan",
       "books": 1,
-      "notes": 25
+      "notes": 25,
+      "passItOn": 6,
+      "materials": [
+        {
+          "id": "lay5",
+          "title": "Linear Algebra and Its Applications, 5th Edition",
+          "authors": "David C. Lay",
+          "publisher": "Pearson",
+          "needIt": "Used for weekly problem sets — 76% of past students (28 ratings)",
+          "library": {
+            "detail": "O'Neill · 2-hr loan",
+            "status": "0 of 1 available"
+          },
+          "used": {
+            "listings": 5,
+            "from": "$35"
+          },
+          "bookstore": {
+            "new": "$142 new",
+            "rental": "$64 rental"
+          }
+        }
+      ],
+      "freeResources": [
+        {
+          "title": "3Blue1Brown Essence of Linear Algebra",
+          "tag": "Recommended by Prof. Brennan"
+        },
+        {
+          "title": "MIT OCW 18.06 lecture notes",
+          "tag": "Suggested by a student · approved"
+        }
+      ]
     },
     {
       "id": "econ1131",
       "code": "ECON1131",
       "title": "Principles of Microeconomics",
+      "department": "Economics",
       "professor": "Prof. Sarah Walsh",
+      "sections": 4,
+      "sectionLabel": "Prof. Sarah Walsh",
       "books": 2,
-      "notes": 40
+      "notes": 40,
+      "passItOn": 9,
+      "materials": [
+        {
+          "id": "mankiw",
+          "title": "Principles of Microeconomics, 9th Edition",
+          "authors": "N. Gregory Mankiw",
+          "publisher": "Cengage",
+          "needIt": "Core text for exams — 88% of past students (51 ratings)",
+          "library": {
+            "detail": "O'Neill · 4-hr loan",
+            "status": "2 of 3 available"
+          },
+          "used": {
+            "listings": 8,
+            "from": "$20"
+          },
+          "bookstore": {
+            "new": "$132 new",
+            "rental": "$49 rental"
+          }
+        }
+      ],
+      "freeResources": [
+        {
+          "title": "Khan Academy Microeconomics",
+          "tag": "Recommended by Prof. Walsh"
+        }
+      ]
     },
     {
       "id": "phil1070",
       "code": "PHIL1070",
       "title": "Philosophy of the Person I",
+      "department": "Philosophy",
       "professor": "Prof. Thomas Kelly",
+      "sections": 3,
+      "sectionLabel": "Prof. Thomas Kelly",
       "books": 3,
-      "notes": 12
+      "notes": 12,
+      "passItOn": 3,
+      "materials": [
+        {
+          "id": "plato",
+          "title": "Plato: Five Dialogues, 2nd Edition",
+          "authors": "Plato · trans. G.M.A. Grube",
+          "publisher": "Hackett",
+          "needIt": "Required for discussion sections — 71% of past students (19 ratings)",
+          "library": {
+            "detail": "O'Neill · 2-hr loan",
+            "status": "1 of 2 available"
+          },
+          "used": {
+            "listings": 4,
+            "from": "Free"
+          },
+          "bookstore": {
+            "new": "$14 new",
+            "rental": "$8 rental"
+          }
+        }
+      ],
+      "freeResources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy",
+          "tag": "Recommended by Prof. Kelly"
+        }
+      ]
     }
   ]
 }
