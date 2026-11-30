@@ -311,6 +311,100 @@ h1 {
   margin-top: 4px;
 }
 
+.textbook-header {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.book-cover-sm {
+  width: 90px;
+  min-width: 90px;
+  height: 115px;
+}
+
+.textbook-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.textbook-title {
+  font-size: 1.45rem;
+}
+
+.edition-note {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1.5px dashed var(--line);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background: var(--card);
+}
+
+.notify-btn {
+  margin-top: 0;
+  white-space: normal;
+  max-width: 220px;
+  text-align: center;
+}
+
+.get-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.get-label {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.get-detail {
+  flex: 1;
+  min-width: 180px;
+}
+
+.listings-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.listing-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  border-top: 1.5px solid var(--line);
+  padding-top: 10px;
+  flex-wrap: wrap;
+}
+
+.listing-seller {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+.listing-detail {
+  flex: 1;
+  min-width: 180px;
+}
+
+.listings-box .btn-outline,
+.get-row .btn-outline {
+  margin-top: 0;
+}
+
 @media (max-width: 800px) {
   .course-layout {
     grid-template-columns: 1fr;
@@ -322,5 +416,10 @@ h1 {
 
   .option-grid {
     grid-template-columns: 1fr;
+  }
+
+  .get-label,
+  .listing-seller {
+    width: 100%;
   }
 }

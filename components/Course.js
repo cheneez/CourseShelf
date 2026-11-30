@@ -25,7 +25,7 @@ function renderMaterial(material) {
           </div>
         </div>
         <div class="material-actions">
-          <a class="btn btn-dark" href="?course=${encodeURIComponent(material.courseId)}&book=${encodeURIComponent(material.id)}">See all options</a>
+          <a class="btn btn-dark" href="index.html?course=${encodeURIComponent(material.courseId)}&book=${encodeURIComponent(material.id)}">See all options</a>
         </div>
       </div>
     </div>`;

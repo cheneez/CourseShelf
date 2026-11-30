@@ -23,17 +23,39 @@
           "authors": "Randy Connolly & Ricardo Hoar",
           "publisher": "Pearson",
           "needIt": "Used every week — 82% of past students (34 ratings)",
+          "editionNote": "Edition note: the 2nd edition also works, chapters 1–9 match (confirmed by 6 students)",
           "library": {
             "detail": "O'Neill · 2-hr loan",
-            "status": "1 of 2 available"
+            "status": "1 of 2 available",
+            "full": "O'Neill Library, Course Reserves desk · 2-hour loan · 1 of 2 available"
           },
           "used": {
             "listings": 3,
             "from": "Free"
           },
+          "listings": [
+            {
+              "seller": "Hiram Chen '27",
+              "price": "Free",
+              "detail": "Good condition · Pickup: O'Neill Library lobby",
+              "primary": true
+            },
+            {
+              "seller": "Jordan Blake '27",
+              "price": "$25",
+              "detail": "Highlighting in ch. 1–5 · Pickup: Corcoran Commons"
+            },
+            {
+              "seller": "Sam Rivera '26",
+              "price": "Lend",
+              "detail": "for one semester · return by May 14 · Pickup: Fulton Hall"
+            }
+          ],
           "bookstore": {
             "new": "$119 new",
-            "rental": "$58 rental"
+            "rental": "$58 rental",
+            "summary": "$119.00 new · $58.00 semester rental",
+            "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
       ],
@@ -66,17 +88,34 @@
           "authors": "David C. Lay",
           "publisher": "Pearson",
           "needIt": "Used for weekly problem sets — 76% of past students (28 ratings)",
+          "editionNote": "Edition note: 4th edition is fine for most homework (confirmed by 4 students)",
           "library": {
             "detail": "O'Neill · 2-hr loan",
-            "status": "0 of 1 available"
+            "status": "0 of 1 available",
+            "full": "O'Neill Library, Course Reserves desk · 2-hour loan · 0 of 1 available"
           },
           "used": {
-            "listings": 5,
+            "listings": 2,
             "from": "$35"
           },
+          "listings": [
+            {
+              "seller": "Casey Morgan '27",
+              "price": "$35",
+              "detail": "Light wear · Pickup: Stokes Hall",
+              "primary": true
+            },
+            {
+              "seller": "Alex Quinn '26",
+              "price": "$40",
+              "detail": "Like new · Pickup: O'Neill Library lobby"
+            }
+          ],
           "bookstore": {
             "new": "$142 new",
-            "rental": "$64 rental"
+            "rental": "$64 rental",
+            "summary": "$142.00 new · $64.00 semester rental",
+            "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
       ],
@@ -109,17 +148,39 @@
           "authors": "N. Gregory Mankiw",
           "publisher": "Cengage",
           "needIt": "Core text for exams — 88% of past students (51 ratings)",
+          "editionNote": "Edition note: 8th edition chapter order differs slightly (confirmed by 3 students)",
           "library": {
             "detail": "O'Neill · 4-hr loan",
-            "status": "2 of 3 available"
+            "status": "2 of 3 available",
+            "full": "O'Neill Library, Course Reserves desk · 4-hour loan · 2 of 3 available"
           },
           "used": {
-            "listings": 8,
+            "listings": 3,
             "from": "$20"
           },
+          "listings": [
+            {
+              "seller": "Taylor Brooks '27",
+              "price": "$20",
+              "detail": "Good condition · Pickup: Corcoran Commons",
+              "primary": true
+            },
+            {
+              "seller": "Riley Nguyen '26",
+              "price": "$28",
+              "detail": "Some highlighting · Pickup: Fulton Hall"
+            },
+            {
+              "seller": "Morgan Ellis '28",
+              "price": "Free",
+              "detail": "Cover worn · Pickup: O'Neill Library lobby"
+            }
+          ],
           "bookstore": {
             "new": "$132 new",
-            "rental": "$49 rental"
+            "rental": "$49 rental",
+            "summary": "$132.00 new · $49.00 semester rental",
+            "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
       ],
@@ -148,17 +209,34 @@
           "authors": "Plato · trans. G.M.A. Grube",
           "publisher": "Hackett",
           "needIt": "Required for discussion sections — 71% of past students (19 ratings)",
+          "editionNote": "Edition note: any Hackett printing of this translation works",
           "library": {
             "detail": "O'Neill · 2-hr loan",
-            "status": "1 of 2 available"
+            "status": "1 of 2 available",
+            "full": "O'Neill Library, Course Reserves desk · 2-hour loan · 1 of 2 available"
           },
           "used": {
-            "listings": 4,
+            "listings": 2,
             "from": "Free"
           },
+          "listings": [
+            {
+              "seller": "Jamie Park '26",
+              "price": "Free",
+              "detail": "Good condition · Pickup: Stokes Hall",
+              "primary": true
+            },
+            {
+              "seller": "Cameron Lee '27",
+              "price": "$6",
+              "detail": "Light notes in margins · Pickup: O'Neill Library lobby"
+            }
+          ],
           "bookstore": {
             "new": "$14 new",
-            "rental": "$8 rental"
+            "rental": "$8 rental",
+            "summary": "$14.00 new · $8.00 semester rental",
+            "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
       ],
