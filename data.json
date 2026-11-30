@@ -1,14 +1,14 @@
 {
   "user": {
-    "name": "Emily",
-    "initials": "EC"
+    "name": "Emily Chen",
+    "initials": "EC",
+    "classYear": "'27"
   },
   "term": "Spring 2027",
   "passItOn": {
     "previousTerm": "Fall 2026",
     "waitingStudents": 5,
-    "helped": 4,
-    "credits": 2
+    "helped": 4
   },
   "courses": [
     {
@@ -20,7 +20,7 @@
       "sections": 3,
       "sectionLabel": "Prof. Mira Yun",
       "books": 1,
-      "notes": 18,
+      "notes": 3,
       "passItOn": 4,
       "materials": [
         {
@@ -28,12 +28,12 @@
           "title": "Fundamentals of Web Development, 3rd Edition",
           "authors": "Randy Connolly & Ricardo Hoar",
           "publisher": "Pearson",
-          "needIt": "Used every week — 82% of past students (34 ratings)",
-          "editionNote": "Edition note: the 2nd edition also works, chapters 1–9 match (confirmed by 6 students)",
+          "needIt": "Used every week \u2014 82% of past students (34 ratings)",
+          "editionNote": "Edition note: the 2nd edition also works, chapters 1\u20139 match (confirmed by 6 students)",
           "library": {
-            "detail": "O'Neill · 2-hr loan",
+            "detail": "O'Neill \u00b7 2-hr loan",
             "status": "1 of 2 available",
-            "full": "O'Neill Library, Course Reserves desk · 2-hour loan · 1 of 2 available"
+            "full": "O'Neill Library, Course Reserves desk \u00b7 2-hour loan \u00b7 1 of 2 available"
           },
           "used": {
             "listings": 3,
@@ -43,24 +43,24 @@
             {
               "seller": "Hiram Chen '27",
               "price": "Free",
-              "detail": "Good condition · Pickup: O'Neill Library lobby",
+              "detail": "Good condition \u00b7 Pickup: O'Neill Library lobby",
               "primary": true
             },
             {
               "seller": "Jordan Blake '27",
               "price": "$25",
-              "detail": "Highlighting in ch. 1–5 · Pickup: Corcoran Commons"
+              "detail": "Highlighting in ch. 1\u20135 \u00b7 Pickup: Corcoran Commons"
             },
             {
               "seller": "Sam Rivera '26",
               "price": "Lend",
-              "detail": "for one semester · return by May 14 · Pickup: Fulton Hall"
+              "detail": "for one semester \u00b7 return by May 14 \u00b7 Pickup: Fulton Hall"
             }
           ],
           "bookstore": {
             "new": "$119 new",
             "rental": "$58 rental",
-            "summary": "$119.00 new · $58.00 semester rental",
+            "summary": "$119.00 new \u00b7 $58.00 semester rental",
             "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
@@ -72,7 +72,63 @@
         },
         {
           "title": "JavaScript.info DOM tutorial",
-          "tag": "Suggested by a student · approved"
+          "tag": "Suggested by a student \u00b7 approved"
+        }
+      ],
+      "noteItems": [
+        {
+          "id": "note-week6",
+          "type": "lecture-notes",
+          "title": "Week 6: JavaScript and the DOM (lecture notes)",
+          "author": "Alex Rivera '27",
+          "section": "Prof. Mira Yun's section",
+          "term": "Fall 2026",
+          "tags": [
+            "Same professor",
+            "TA-checked",
+            "\u2605 Recommended by Prof. Yun"
+          ],
+          "rating": 4.6,
+          "ratingsCount": 23,
+          "helpful": 41,
+          "viewerNotes": "Covers selecting elements, changing content safely with textContent, and basic DOM methods from lecture week 6.",
+          "preview": "1. Selecting elements\ngetElementById() returns one element; querySelectorAll() returns a NodeList\u2026\n\n2. Changing content\nUse textContent instead of innerHTML for user input (XSS)\u2026\n\n3. DOM manipulation methods\nappendChild, removeChild, and classList are the everyday tools\u2026",
+          "fileName": "week6-dom-notes.pdf"
+        },
+        {
+          "id": "note-study-final",
+          "type": "study-guide",
+          "title": "Final exam study guide",
+          "author": "Jordan Blake '27",
+          "section": "Prof. Mira Yun's section",
+          "term": "Fall 2026",
+          "tags": [
+            "Same professor",
+            "Student-made"
+          ],
+          "rating": 4.4,
+          "ratingsCount": 15,
+          "helpful": 28,
+          "viewerNotes": "Checklist of HTML/CSS/JS topics that showed up on last year\u2019s final. Not an answer key.",
+          "preview": "HTML forms & validation\nCSS flexbox & grid\nFetch + JSON\nSPA routing with query params\nAccessibility basics",
+          "fileName": "csci2254-final-study-guide.pdf"
+        },
+        {
+          "id": "note-week3",
+          "type": "lecture-notes",
+          "title": "Week 3: CSS layout notes",
+          "author": "Sam Rivera '26",
+          "section": "Prof. Mira Yun's section",
+          "term": "Fall 2026",
+          "tags": [
+            "Same professor"
+          ],
+          "rating": 4.2,
+          "ratingsCount": 11,
+          "helpful": 19,
+          "viewerNotes": "Flexbox vs grid decision guide from class examples.",
+          "preview": "Flexbox is one-dimensional. Grid is two-dimensional.\nUse gap instead of margins between items when possible\u2026",
+          "fileName": "week3-css-layout.pdf"
         }
       ]
     },
@@ -85,7 +141,7 @@
       "sections": 2,
       "sectionLabel": "Prof. Daniel Brennan",
       "books": 1,
-      "notes": 25,
+      "notes": 1,
       "passItOn": 6,
       "materials": [
         {
@@ -93,12 +149,12 @@
           "title": "Linear Algebra and Its Applications, 5th Edition",
           "authors": "David C. Lay",
           "publisher": "Pearson",
-          "needIt": "Used for weekly problem sets — 76% of past students (28 ratings)",
+          "needIt": "Used for weekly problem sets \u2014 76% of past students (28 ratings)",
           "editionNote": "Edition note: 4th edition is fine for most homework (confirmed by 4 students)",
           "library": {
-            "detail": "O'Neill · 2-hr loan",
+            "detail": "O'Neill \u00b7 2-hr loan",
             "status": "0 of 1 available",
-            "full": "O'Neill Library, Course Reserves desk · 2-hour loan · 0 of 1 available"
+            "full": "O'Neill Library, Course Reserves desk \u00b7 2-hour loan \u00b7 0 of 1 available"
           },
           "used": {
             "listings": 2,
@@ -108,19 +164,19 @@
             {
               "seller": "Casey Morgan '27",
               "price": "$35",
-              "detail": "Light wear · Pickup: Stokes Hall",
+              "detail": "Light wear \u00b7 Pickup: Stokes Hall",
               "primary": true
             },
             {
               "seller": "Alex Quinn '26",
               "price": "$40",
-              "detail": "Like new · Pickup: O'Neill Library lobby"
+              "detail": "Like new \u00b7 Pickup: O'Neill Library lobby"
             }
           ],
           "bookstore": {
             "new": "$142 new",
             "rental": "$64 rental",
-            "summary": "$142.00 new · $64.00 semester rental",
+            "summary": "$142.00 new \u00b7 $64.00 semester rental",
             "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
@@ -132,7 +188,26 @@
         },
         {
           "title": "MIT OCW 18.06 lecture notes",
-          "tag": "Suggested by a student · approved"
+          "tag": "Suggested by a student \u00b7 approved"
+        }
+      ],
+      "noteItems": [
+        {
+          "id": "math-eigen",
+          "type": "lecture-notes",
+          "title": "Eigenvalues cheat sheet",
+          "author": "Casey Morgan '27",
+          "section": "Prof. Daniel Brennan's section",
+          "term": "Fall 2026",
+          "tags": [
+            "Same professor"
+          ],
+          "rating": 4.5,
+          "ratingsCount": 9,
+          "helpful": 14,
+          "viewerNotes": "Short summary of eigenvalue/eigenvector steps from weeks 8\u20139.",
+          "preview": "Det(A \u2212 \u03bbI) = 0 to find eigenvalues.\nThen solve (A \u2212 \u03bbI)x = 0 for eigenvectors\u2026",
+          "fileName": "eigen-cheatsheet.pdf"
         }
       ]
     },
@@ -145,7 +220,7 @@
       "sections": 4,
       "sectionLabel": "Prof. Sarah Walsh",
       "books": 2,
-      "notes": 40,
+      "notes": 1,
       "passItOn": 9,
       "materials": [
         {
@@ -153,12 +228,12 @@
           "title": "Principles of Microeconomics, 9th Edition",
           "authors": "N. Gregory Mankiw",
           "publisher": "Cengage",
-          "needIt": "Core text for exams — 88% of past students (51 ratings)",
+          "needIt": "Core text for exams \u2014 88% of past students (51 ratings)",
           "editionNote": "Edition note: 8th edition chapter order differs slightly (confirmed by 3 students)",
           "library": {
-            "detail": "O'Neill · 4-hr loan",
+            "detail": "O'Neill \u00b7 4-hr loan",
             "status": "2 of 3 available",
-            "full": "O'Neill Library, Course Reserves desk · 4-hour loan · 2 of 3 available"
+            "full": "O'Neill Library, Course Reserves desk \u00b7 4-hour loan \u00b7 2 of 3 available"
           },
           "used": {
             "listings": 3,
@@ -168,24 +243,24 @@
             {
               "seller": "Taylor Brooks '27",
               "price": "$20",
-              "detail": "Good condition · Pickup: Corcoran Commons",
+              "detail": "Good condition \u00b7 Pickup: Corcoran Commons",
               "primary": true
             },
             {
               "seller": "Riley Nguyen '26",
               "price": "$28",
-              "detail": "Some highlighting · Pickup: Fulton Hall"
+              "detail": "Some highlighting \u00b7 Pickup: Fulton Hall"
             },
             {
               "seller": "Morgan Ellis '28",
               "price": "Free",
-              "detail": "Cover worn · Pickup: O'Neill Library lobby"
+              "detail": "Cover worn \u00b7 Pickup: O'Neill Library lobby"
             }
           ],
           "bookstore": {
             "new": "$132 new",
             "rental": "$49 rental",
-            "summary": "$132.00 new · $49.00 semester rental",
+            "summary": "$132.00 new \u00b7 $49.00 semester rental",
             "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
@@ -194,6 +269,25 @@
         {
           "title": "Khan Academy Microeconomics",
           "tag": "Recommended by Prof. Walsh"
+        }
+      ],
+      "noteItems": [
+        {
+          "id": "econ-supply",
+          "type": "study-guide",
+          "title": "Supply and demand study guide",
+          "author": "Taylor Brooks '27",
+          "section": "Prof. Sarah Walsh's section",
+          "term": "Fall 2026",
+          "tags": [
+            "Same professor"
+          ],
+          "rating": 4.3,
+          "ratingsCount": 12,
+          "helpful": 20,
+          "viewerNotes": "Graphs + shift factors for midterm 1.",
+          "preview": "Demand shifters: income, tastes, prices of related goods\u2026\nSupply shifters: input costs, technology\u2026",
+          "fileName": "econ-supply-demand.pdf"
         }
       ]
     },
@@ -206,20 +300,20 @@
       "sections": 3,
       "sectionLabel": "Prof. Thomas Kelly",
       "books": 3,
-      "notes": 12,
+      "notes": 1,
       "passItOn": 3,
       "materials": [
         {
           "id": "plato",
           "title": "Plato: Five Dialogues, 2nd Edition",
-          "authors": "Plato · trans. G.M.A. Grube",
+          "authors": "Plato \u00b7 trans. G.M.A. Grube",
           "publisher": "Hackett",
-          "needIt": "Required for discussion sections — 71% of past students (19 ratings)",
+          "needIt": "Required for discussion sections \u2014 71% of past students (19 ratings)",
           "editionNote": "Edition note: any Hackett printing of this translation works",
           "library": {
-            "detail": "O'Neill · 2-hr loan",
+            "detail": "O'Neill \u00b7 2-hr loan",
             "status": "1 of 2 available",
-            "full": "O'Neill Library, Course Reserves desk · 2-hour loan · 1 of 2 available"
+            "full": "O'Neill Library, Course Reserves desk \u00b7 2-hour loan \u00b7 1 of 2 available"
           },
           "used": {
             "listings": 2,
@@ -229,19 +323,19 @@
             {
               "seller": "Jamie Park '26",
               "price": "Free",
-              "detail": "Good condition · Pickup: Stokes Hall",
+              "detail": "Good condition \u00b7 Pickup: Stokes Hall",
               "primary": true
             },
             {
               "seller": "Cameron Lee '27",
               "price": "$6",
-              "detail": "Light notes in margins · Pickup: O'Neill Library lobby"
+              "detail": "Light notes in margins \u00b7 Pickup: O'Neill Library lobby"
             }
           ],
           "bookstore": {
             "new": "$14 new",
             "rental": "$8 rental",
-            "summary": "$14.00 new · $8.00 semester rental",
+            "summary": "$14.00 new \u00b7 $8.00 semester rental",
             "url": "https://www.bkstr.com/bostoncollegestore/home"
           }
         }
@@ -250,6 +344,25 @@
         {
           "title": "Stanford Encyclopedia of Philosophy",
           "tag": "Recommended by Prof. Kelly"
+        }
+      ],
+      "noteItems": [
+        {
+          "id": "phil-apology",
+          "type": "lecture-notes",
+          "title": "Plato Apology discussion notes",
+          "author": "Jamie Park '26",
+          "section": "Prof. Thomas Kelly's section",
+          "term": "Fall 2026",
+          "tags": [
+            "Same professor"
+          ],
+          "rating": 4.1,
+          "ratingsCount": 7,
+          "helpful": 10,
+          "viewerNotes": "Key arguments from Apology for the weekly response paper.",
+          "preview": "Socratic wisdom: knowing that he does not know.\nThe unexamined life\u2026",
+          "fileName": "apology-notes.pdf"
         }
       ]
     }

@@ -56,7 +56,7 @@ export default function renderCourse(course, data) {
 
     <div class="tabs" role="tablist">
       <span class="tab on">Required Materials</span>
-      <a class="tab" href="index.html?page=passiton&course=${course.id}">Pass It On (${course.passItOn})</a>
+      <a class="tab" href="index.html?course=${course.id}&tab=passiton">Pass It On (${course.passItOn})</a>
       <a class="tab" href="index.html?course=${course.id}&tab=notes">Notes (${course.notes})</a>
       <a class="tab" href="https://canvas.bc.edu" target="_blank" rel="noopener">Canvas Discussion ↗</a>
     </div>

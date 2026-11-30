@@ -41,7 +41,7 @@ export default function renderTextbook(course, book) {
         <div class="listing-row">
           <div class="listing-seller">${listing.seller}</div>
           <div class="listing-detail"><b>${listing.price}</b> · ${listing.detail}</div>
-          <button class="btn ${listing.primary ? "btn-dark" : "btn-outline"}" type="button">Request</button>
+          <button class="btn btn-outline" type="button">Request</button>
         </div>`
         )
         .join("")}
