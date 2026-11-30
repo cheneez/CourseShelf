@@ -4,6 +4,12 @@
     "initials": "EC"
   },
   "term": "Spring 2027",
+  "passItOn": {
+    "previousTerm": "Fall 2026",
+    "waitingStudents": 5,
+    "helped": 4,
+    "credits": 2
+  },
   "courses": [
     {
       "id": "csci2254",

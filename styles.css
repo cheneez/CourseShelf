@@ -405,8 +405,111 @@ h1 {
   margin-top: 0;
 }
 
+.pio-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 16px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.pio-step {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+.pio-step.done {
+  background: #eee5d6;
+}
+
+.pio-step.current {
+  border-width: 3px;
+  border-color: var(--maroon);
+}
+
+.pio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.field-label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.field-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+
+.field-select {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+.pio-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 8px 0 4px;
+  align-items: center;
+}
+
+.pio-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sell-input {
+  width: 48px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  font: inherit;
+}
+
+.pio-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pio-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+
+.pio-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.pio-actions .btn-outline {
+  margin-top: 0;
+}
+
 @media (max-width: 800px) {
-  .course-layout {
+  .course-layout,
+  .pio-layout,
+  .pio-row {
     grid-template-columns: 1fr;
   }
 
