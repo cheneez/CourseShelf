@@ -728,3 +728,15 @@ h1 {
   border-color: #0b6b3a;
   color: #0b6b3a;
 }
+
+.note-stars-sm {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.note-flagged-sm {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: #8a6d1f;
+}
