@@ -18,6 +18,18 @@ export function getImpactFor(author) {
   );
 }
 
+export function addHelped(author, amount = 1) {
+  if (!amount) {
+    return getImpactFor(author);
+  }
+  const impacts = getImpacts();
+  const current = impacts[author] || { helped: 4 };
+  current.helped += amount;
+  impacts[author] = current;
+  saveImpacts(impacts);
+  return current;
+}
+
 function saveImpacts(impacts) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(impacts));
 }

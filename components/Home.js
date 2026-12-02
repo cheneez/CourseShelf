@@ -1,4 +1,10 @@
-export default function renderHome(data, myPosts = [], impact = null, results = null) {
+export default function renderHome(
+  data,
+  myPosts = [],
+  impact = null,
+  results = null,
+  notifications = []
+) {
   const userImpact = impact || { helped: 4 };
   const courses = results || data.courses;
 
@@ -7,8 +13,38 @@ export default function renderHome(data, myPosts = [], impact = null, results = 
     <p class="muted">Find textbooks, notes, and study resources for your BC courses.</p>
 
     <div class="side-box" style="margin:16px 0;">
-      <b>Your impact</b>
+      <b>About you</b>
       <div style="margin-top:6px;">You've helped ${userImpact.helped} students</div>
+      ${
+        notifications.length
+          ? `<div class="home-notifications">
+              <b>Notification</b>
+              ${notifications
+                .map((item) => {
+                  const course =
+                    data.courses.find((c) => c.id === item.courseId) ||
+                    data.courses.find((c) => c.code === item.courseCode) ||
+                    data.courses.find((c) =>
+                      (c.materials || []).some((m) => m.id === item.itemId)
+                    );
+                  const bookId = item.itemId || course?.materials?.[0]?.id;
+                  const viewHref =
+                    course && bookId
+                      ? `index.html?course=${course.id}&book=${bookId}`
+                      : "index.html";
+                  return `
+                <div class="home-notification" data-notification-id="${item.id}">
+                  <span>${item.message}</span>
+                  <div class="home-notification-actions">
+                    <a class="btn btn-outline" href="${viewHref}">View</a>
+                    <button class="btn btn-outline dismiss-notification" type="button" data-notification-id="${item.id}">Dismiss</button>
+                  </div>
+                </div>`;
+                })
+                .join("")}
+            </div>`
+          : ""
+      }
     </div>
 
     <h2 class="section-title">${results ? "Search results" : `Your courses · ${data.term}`}</h2>

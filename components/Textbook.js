@@ -1,4 +1,4 @@
-export default function renderTextbook(course, book) {
+export default function renderTextbook(course, book, notifyState = {}) {
   const listings = book.listings || [];
   const libraryFull =
     book.library?.full ||
@@ -8,6 +8,8 @@ export default function renderTextbook(course, book) {
     [book.bookstore?.new, book.bookstore?.rental].filter(Boolean).join(" · ");
   const bookstoreUrl = book.bookstore?.url || "https://www.bkstr.com/bostoncollegestore/home";
   const editionNote = book.editionNote || "";
+  const notified = Boolean(notifyState.notified);
+  const waiting = notifyState.waiting;
 
   return `
     <div class="breadcrumb muted">
@@ -21,8 +23,22 @@ export default function renderTextbook(course, book) {
         <h1 class="textbook-title">${book.title}</h1>
         <div class="muted">${book.authors} · ${book.publisher} · required for all ${course.code} sections</div>
         ${editionNote ? `<div class="edition-note">${editionNote}</div>` : ""}
+        ${
+          typeof waiting === "number"
+            ? `<div class="muted waiting-count" style="margin-top:8px;">${waiting} student${
+                waiting === 1 ? "" : "s"
+              } waiting for this book</div>`
+            : ""
+        }
       </div>
-      <button class="btn btn-outline notify-btn" type="button">♡ Notify me when a copy is posted</button>
+      <button
+        class="btn ${notified ? "btn-dark" : "btn-outline"} notify-btn"
+        type="button"
+        data-book-id="${book.id}"
+        ${notified ? "disabled" : ""}
+      >
+        ${notified ? "Notification on" : "♡ Notify me when a copy is posted"}
+      </button>
     </div>
 
     <h2 class="section-title">Ways to get it · cheapest first</h2>

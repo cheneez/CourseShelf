@@ -16,12 +16,21 @@ export function isFilePassItem(itemId) {
   return FILE_ITEMS.some((item) => item.id === itemId);
 }
 
-export default function renderPassItOn(course, data, selection = {}, impact = null) {
+export default function renderPassItOn(
+  course,
+  data,
+  selection = {},
+  impact = null,
+  waitingOverride = null
+) {
   const selectedCourseId = selection.courseId || "";
   const selectedItemId = selection.itemId || "";
   const info = data.passItOn || {};
   const previousTerm = info.previousTerm || "Fall 2026";
-  const waiting = info.waitingStudents || 5;
+  const waiting =
+    typeof waitingOverride === "number"
+      ? waitingOverride
+      : info.waitingStudents || 5;
   const userImpact = impact || {
     helped: info.helped || 4,
   };
@@ -59,7 +68,6 @@ export default function renderPassItOn(course, data, selection = {}, impact = nu
       ).join("")
     : "";
 
-  const courseCode = course ? course.code : "this course";
   const backHref = course
     ? `index.html?course=${course.id}&tab=passiton`
     : "index.html";
@@ -180,16 +188,16 @@ export default function renderPassItOn(course, data, selection = {}, impact = nu
                 : `${waiting} students are waiting for this book`
               : "Students waiting will show up here"
           }</b>
-          <div class="muted" style="margin-top:6px; font-size:0.92rem;">
-            ${
-              itemDone
-                ? `They follow ${courseCode} and will be notified as soon as you post.`
-                : "Select a course and item to see who is looking for it."
-            }
-          </div>
+          ${
+            itemDone
+              ? ""
+              : `<div class="muted" style="margin-top:6px; font-size:0.92rem;">
+                  Select a course and item to see who is looking for it.
+                </div>`
+          }
         </div>
         <div class="side-box" style="margin-top:12px; font-size:0.92rem;">
-          <b>Your impact</b><br />
+          <b>About you</b><br />
           You've helped ${userImpact.helped} students
         </div>
       </aside>
