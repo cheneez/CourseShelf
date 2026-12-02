@@ -1,6 +1,6 @@
 import renderNavbar from "./components/Navbar.js";
 import renderHome from "./components/Home.js";
-import renderCourse from "./components/Course.js";
+import renderCourse, { wireCourse } from "./components/Course.js";
 import renderTextbook, { wireTextbook } from "./components/Textbook.js";
 import renderPassItOn, { isFilePassItem } from "./components/PassItOn.js";
 import renderPassItOnList from "./components/PassItOnList.js";
@@ -270,6 +270,7 @@ fetch("data.json?v=notify4")
       }
 
       app.innerHTML = renderCourse(course, data);
+      wireCourse(course);
       return;
     }
 

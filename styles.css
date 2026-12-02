@@ -740,3 +740,9 @@ h1 {
   font-size: 0.9rem;
   color: #8a6d1f;
 }
+
+.tag-pending {
+  background: #fdf6e3;
+  border-color: #c9a227;
+  color: #8a6d1f;
+}
