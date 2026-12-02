@@ -32,6 +32,7 @@ body {
 }
 
 .navbar {
+  position: relative;
   max-width: 1100px;
   margin: 0 auto;
   display: flex;
@@ -47,8 +48,62 @@ body {
   white-space: nowrap;
 }
 
+.search-form {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.search-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(31, 26, 23, 0.12);
+}
+
+.search-list a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.search-list li.on a,
+.search-list a:hover {
+  background: var(--gold-light);
+}
+
+.search-item-title {
+  font-weight: 600;
+}
+
+.search-item-detail {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.home-search {
+  margin-top: 16px;
+}
+
+.home-search .search {
+  border: 1px solid var(--line);
+}
+
 .search {
   flex: 1;
+  min-width: 0;
   border: none;
   border-radius: 999px;
   padding: 10px 16px;
@@ -615,6 +670,11 @@ h1 {
 }
 
 @media (max-width: 800px) {
+  /* The navbar search is narrow here, so open its list across the whole bar. */
+  .navbar .search-form {
+    position: static;
+  }
+
   .course-layout,
   .pio-layout,
   .pio-row,

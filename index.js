@@ -15,6 +15,7 @@ import {
 } from "./components/posts.js";
 import { saveFile, deleteFile } from "./components/fileStore.js";
 import { getImpactFor } from "./components/impacts.js";
+import searchCourses, { wireSearch } from "./components/search.js";
 
 function showPassItOn(app, data, selection = {}) {
   const course = data.courses.find((item) => item.id === selection.courseId);
@@ -130,6 +131,7 @@ fetch("data.json?v=nocredits")
   .then((raw) => {
     const data = applyPosts(structuredClone(raw));
     document.querySelector("#navbar").innerHTML = renderNavbar(data.user);
+    wireSearch(document.querySelector(".navbar .search-form"), data.courses);
 
     const params = new URLSearchParams(window.location.search);
     const courseId = params.get("course");
@@ -137,12 +139,17 @@ fetch("data.json?v=nocredits")
     const noteId = params.get("note");
     const page = params.get("page");
     const tab = params.get("tab");
+    const query = (params.get("q") || "").trim();
     const app = document.querySelector("#app");
     const author = `${data.user.name} ${data.user.classYear || "'27"}`;
 
-    function renderHomePage() {
+    function renderHomePage(results = null) {
       const live = applyPosts(structuredClone(raw));
-      app.innerHTML = renderHome(live, getMyPosts(live), getImpactFor(author));
+      app.innerHTML = renderHome(live, getMyPosts(live), getImpactFor(author), results);
+      document.querySelectorAll('input[name="q"]').forEach((input) => {
+        input.value = query;
+      });
+      wireSearch(app.querySelector(".search-form"), live.courses);
       document.querySelectorAll(".delete-post").forEach((button) => {
         button.addEventListener("click", async () => {
           const postId = button.getAttribute("data-post-id");
@@ -152,7 +159,7 @@ fetch("data.json?v=nocredits")
           } catch (error) {
             // ignore missing file
           }
-          renderHomePage();
+          renderHomePage(results);
         });
       });
     }
@@ -203,6 +210,16 @@ fetch("data.json?v=nocredits")
       }
 
       app.innerHTML = renderCourse(course, data);
+      return;
+    }
+
+    if (query) {
+      const { href, courses } = searchCourses(data.courses, query);
+      if (href) {
+        window.location.replace(href);
+        return;
+      }
+      renderHomePage(courses);
       return;
     }
 
