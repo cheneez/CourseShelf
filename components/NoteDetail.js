@@ -1,4 +1,5 @@
 import { getFile } from "./fileStore.js";
+import { addFlag, getFlag, resolveFlag } from "./flags.js";
 import {
   addHelpful,
   hasMarkedHelpful,
@@ -53,12 +54,22 @@ function pdfViewerUrl(url) {
 
 export default function renderNoteDetail(course, note) {
   const marked = hasMarkedHelpful(note.id);
+  const flag = getFlag(note.id);
 
   return `
     <div class="breadcrumb muted">
       <a href="index.html?course=${course.id}">${course.code}</a> ›
       <a href="index.html?course=${course.id}&tab=notes">Notes</a> › ${typeLabel(note.type)}
     </div>
+
+    ${
+      flag
+        ? `<div class="flag-banner" id="flag-banner">
+            <b>An error has been reported on this note.</b>
+            <div style="margin-top:4px;">${flag.reason}</div>
+          </div>`
+        : ""
+    }
 
     <div class="note-header">
       <div>
@@ -103,6 +114,7 @@ export default function renderNoteDetail(course, note) {
             ${marked ? "Helpful ✓" : "Helpful"}
           </button>
           <button class="btn btn-dark" type="button" id="note-download">Download</button>
+          <button class="btn btn-outline" type="button" id="note-flag">${flag ? "Mark as fixed" : "Flag an error"}</button>
           <a class="btn btn-outline" href="index.html?course=${course.id}&tab=notes">Back to notes</a>
         </div>
         <div class="muted" id="note-helpful-msg" style="margin-top:8px; min-height:1.2em;">
@@ -240,6 +252,26 @@ export async function wireNoteDetail(note) {
       if (helpfulMsg) {
         helpfulMsg.textContent = "Thanks!";
       }
+    });
+  }
+
+  const flagBtn = document.querySelector("#note-flag");
+
+  if (flagBtn) {
+    flagBtn.addEventListener("click", () => {
+      if (getFlag(note.id)) {
+        resolveFlag(note.id);
+        window.location.reload();
+        return;
+      }
+
+      const reason = prompt("What looks wrong with this note?");
+      if (reason === null) {
+        return;
+      }
+
+      addFlag(note.id, reason.trim());
+      window.location.reload();
     });
   }
 

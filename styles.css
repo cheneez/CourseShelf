@@ -713,3 +713,12 @@ h1 {
     width: 100%;
   }
 }
+
+.flag-banner {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #c9a227;
+  border-left-width: 4px;
+  border-radius: 6px;
+  background: #fdf6e3;
+}
