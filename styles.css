@@ -93,14 +93,6 @@ body {
   font-size: 0.85rem;
 }
 
-.home-search {
-  margin-top: 16px;
-}
-
-.home-search .search {
-  border: 1px solid var(--line);
-}
-
 .search {
   flex: 1;
   min-width: 0;
