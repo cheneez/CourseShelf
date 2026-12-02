@@ -15,7 +15,7 @@ import {
 } from "./components/posts.js";
 import { saveFile, deleteFile } from "./components/fileStore.js";
 import { getImpactFor } from "./components/impacts.js";
-import searchCourses from "./components/search.js";
+import searchCourses, { wireSearch } from "./components/search.js";
 
 function showPassItOn(app, data, selection = {}) {
   const course = data.courses.find((item) => item.id === selection.courseId);
@@ -131,6 +131,7 @@ fetch("data.json?v=nocredits")
   .then((raw) => {
     const data = applyPosts(structuredClone(raw));
     document.querySelector("#navbar").innerHTML = renderNavbar(data.user);
+    wireSearch(document.querySelector(".navbar .search-form"), data.courses);
 
     const params = new URLSearchParams(window.location.search);
     const courseId = params.get("course");
@@ -148,6 +149,7 @@ fetch("data.json?v=nocredits")
       document.querySelectorAll('input[name="q"]').forEach((input) => {
         input.value = query;
       });
+      wireSearch(app.querySelector(".search-form"), live.courses);
       document.querySelectorAll(".delete-post").forEach((button) => {
         button.addEventListener("click", async () => {
           const postId = button.getAttribute("data-post-id");
