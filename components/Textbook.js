@@ -51,13 +51,14 @@ export default function renderTextbook(course, book, notifyState = {}) {
 
     <div class="listings-box">
       <b>Used copies from BC students (${listings.length})</b>
+      <div class="muted" id="request-msg" style="margin-top:6px; min-height:1.2em;"></div>
       ${listings
         .map(
           (listing) => `
         <div class="listing-row">
           <div class="listing-seller">${listing.seller}</div>
           <div class="listing-detail"><b>${listing.price}</b> · ${listing.detail}</div>
-          <button class="btn btn-outline" type="button">Request</button>
+          <button class="btn btn-outline request-btn" type="button" data-seller="${listing.seller}" data-detail="${listing.detail}">Request</button>
         </div>`
         )
         .join("")}
@@ -68,4 +69,29 @@ export default function renderTextbook(course, book, notifyState = {}) {
       <div class="get-detail">${bookstoreSummary}</div>
       <a class="btn btn-outline" href="${bookstoreUrl}" target="_blank" rel="noopener">Bookstore site ↗</a>
     </div>`;
+}
+
+function pickupFrom(detail) {
+  const part = (detail || "")
+    .split(" · ")
+    .find((piece) => piece.startsWith("Pickup:"));
+  return part ? part.replace("Pickup:", "").trim() : "O'Neill Library lobby";
+}
+
+export function wireTextbook() {
+  const requestMsg = document.querySelector("#request-msg");
+
+  document.querySelectorAll(".request-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      const seller = button.getAttribute("data-seller");
+      const pickup = pickupFrom(button.getAttribute("data-detail"));
+      button.textContent = "Requested ✓";
+      button.classList.remove("btn-outline");
+      button.classList.add("btn-dark");
+      button.disabled = true;
+      if (requestMsg) {
+        requestMsg.textContent = `${seller} has been notified. Meet at ${pickup}.`;
+      }
+    });
+  });
 }

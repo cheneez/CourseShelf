@@ -1,7 +1,7 @@
 import renderNavbar from "./components/Navbar.js";
 import renderHome from "./components/Home.js";
 import renderCourse from "./components/Course.js";
-import renderTextbook from "./components/Textbook.js";
+import renderTextbook, { wireTextbook } from "./components/Textbook.js";
 import renderPassItOn, { isFilePassItem } from "./components/PassItOn.js";
 import renderPassItOnList from "./components/PassItOnList.js";
 import renderNotesList from "./components/NotesList.js";
@@ -212,6 +212,7 @@ fetch("data.json?v=notify4")
       const waiting = getWaitingCount(book.id, baseWaiting);
       const notified = hasRequestedNotify(book.id);
       app.innerHTML = renderTextbook(course, book, { waiting, notified });
+      wireTextbook();
       const notifyBtn = document.querySelector(".notify-btn");
       if (notifyBtn && !notified) {
         notifyBtn.addEventListener("click", () => {
