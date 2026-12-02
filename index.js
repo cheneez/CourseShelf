@@ -14,6 +14,7 @@ import {
   savePost,
 } from "./components/posts.js";
 import { saveFile, deleteFile } from "./components/fileStore.js";
+import { getWishlistAlerts, removeFromWishlist } from "./components/wishlist.js";
 import { getImpactFor } from "./components/impacts.js";
 import searchCourses, { wireSearch } from "./components/search.js";
 
@@ -145,7 +146,13 @@ fetch("data.json?v=nocredits")
 
     function renderHomePage(results = null) {
       const live = applyPosts(structuredClone(raw));
-      app.innerHTML = renderHome(live, getMyPosts(live), getImpactFor(author), results);
+      app.innerHTML = renderHome(
+        live,
+        getMyPosts(live),
+        getImpactFor(author),
+        results,
+        getWishlistAlerts(live)
+      );
       const navSearch = document.querySelector('.navbar input[name="q"]');
       if (navSearch) navSearch.value = query;
       document.querySelectorAll(".delete-post").forEach((button) => {
@@ -158,6 +165,16 @@ fetch("data.json?v=nocredits")
             // ignore missing file
           }
           renderHomePage(results);
+        });
+      });
+
+      document.querySelectorAll(".remove-wish").forEach((button) => {
+        button.addEventListener("click", () => {
+          removeFromWishlist(
+            button.getAttribute("data-course-id"),
+            button.getAttribute("data-book-id")
+          );
+          renderHomePage();
         });
       });
     }

@@ -1,4 +1,4 @@
-export default function renderHome(data, myPosts = [], impact = null, results = null) {
+export default function renderHome(data, myPosts = [], impact = null, results = null, alerts = []) {
   const userImpact = impact || { helped: 4 };
   const courses = results || data.courses;
 
@@ -10,6 +10,47 @@ export default function renderHome(data, myPosts = [], impact = null, results = 
       <b>Your impact</b>
       <div style="margin-top:6px;">You've helped ${userImpact.helped} students</div>
     </div>
+
+    ${
+      results || alerts.length === 0
+        ? ""
+        : `<h2 class="section-title">Wishlist</h2>
+          <p class="muted" style="margin-top:-4px;">Books you asked to be notified about.</p>
+          <div class="listings-box" style="margin-top:14px;">
+            <b>${alerts.length} book${alerts.length === 1 ? "" : "s"} on your wishlist${
+              alerts.filter((alert) => alert.posted.length).length
+                ? ` · ${alerts.filter((alert) => alert.posted.length).length} with a new copy`
+                : ""
+            }</b>
+            ${alerts
+              .map(
+                (alert) => `
+              <div class="listing-row">
+                <div class="listing-seller">
+                  <b>${alert.courseCode}</b>
+                  <div class="muted" style="margin-top:2px;">${alert.courseTitle}</div>
+                </div>
+                <div class="listing-detail">
+                  <div>${alert.title}</div>
+                  ${
+                    alert.posted.length
+                      ? `<div class="wish-match"><b>${alert.posted.length} copy just posted</b> · ${alert.cheapest} from ${alert.posted[0].seller}</div>`
+                      : `<div class="muted" style="margin-top:2px;">${
+                          alert.listings.length
+                            ? `${alert.listings.length} listing${alert.listings.length === 1 ? "" : "s"} · from ${alert.cheapest}`
+                            : "No copies posted yet"
+                        }</div>`
+                  }
+                </div>
+                <div class="post-actions">
+                  <a class="btn btn-outline" href="index.html?course=${alert.courseId}&book=${alert.bookId}">View listing</a>
+                  <button class="btn btn-dark remove-wish" type="button" data-course-id="${alert.courseId}" data-book-id="${alert.bookId}">Remove</button>
+                </div>
+              </div>`
+              )
+              .join("")}
+          </div>`
+    }
 
     <h2 class="section-title">${results ? "Search results" : `Your courses · ${data.term}`}</h2>
     ${
