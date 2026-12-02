@@ -54,12 +54,17 @@ export function getWishlistAlerts(data) {
       (entry) => entry.id === item.bookId
     );
 
+    const listings = material?.listings || [];
+    const posted = listings.filter((listing) => listing.posted);
+
     return {
       ...item,
       courseCode: course?.code || item.courseId,
       courseTitle: course?.title || "",
       title: material?.title || item.title,
-      listings: material?.listings || [],
+      listings,
+      posted,
+      cheapest: posted[0]?.price || listings[0]?.price || "",
     };
   });
 }

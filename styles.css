@@ -687,3 +687,9 @@ h1 {
     width: 100%;
   }
 }
+
+.wish-match {
+  margin-top: 4px;
+  color: #0b6b3a;
+  font-size: 14px;
+}
