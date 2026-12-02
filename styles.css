@@ -722,3 +722,9 @@ h1 {
   border-radius: 6px;
   background: #fdf6e3;
 }
+
+.tag-recommended {
+  background: #e8f3ec;
+  border-color: #0b6b3a;
+  color: #0b6b3a;
+}

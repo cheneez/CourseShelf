@@ -77,9 +77,15 @@ export default function renderNoteDetail(course, note) {
         <div class="muted">${note.author} · ${note.section || course.professor} · ${note.term || ""}</div>
         <div class="note-tags">
           ${(note.tags || [])
+            .filter((tag) => !tag.includes("ecommended by"))
             .map((tag) => `<span class="tag">${tag}</span>`)
             .join("")}
           ${note.posted ? `<span class="tag">Just posted</span>` : ""}
+          ${
+            note.recommendedBy
+              ? `<span class="tag tag-recommended">Recommended by ${note.recommendedBy}</span>`
+              : ""
+          }
         </div>
       </div>
       ${

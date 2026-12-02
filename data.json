@@ -82,15 +82,15 @@
           "term": "Fall 2026",
           "tags": [
             "Same professor",
-            "TA-checked",
-            "\u2605 Recommended by Prof. Yun"
+            "TA-checked"
           ],
           "rating": 4.6,
           "ratingsCount": 23,
           "helpful": 41,
           "viewerNotes": "Covers selecting elements, changing content safely with textContent, and basic DOM methods from lecture week 6.",
           "preview": "1. Selecting elements\ngetElementById() returns one element; querySelectorAll() returns a NodeList\u2026\n\n2. Changing content\nUse textContent instead of innerHTML for user input (XSS)\u2026\n\n3. DOM manipulation methods\nappendChild, removeChild, and classList are the everyday tools\u2026",
-          "fileName": "week6-dom-notes.pdf"
+          "fileName": "week6-dom-notes.pdf",
+          "recommendedBy": "Prof. Mira Yun"
         },
         {
           "id": "note-study-final",
@@ -201,7 +201,8 @@
           "helpful": 14,
           "viewerNotes": "Short summary of eigenvalue/eigenvector steps from weeks 8\u20139.",
           "preview": "Det(A \u2212 \u03bbI) = 0 to find eigenvalues.\nThen solve (A \u2212 \u03bbI)x = 0 for eigenvectors\u2026",
-          "fileName": "eigen-cheatsheet.pdf"
+          "fileName": "eigen-cheatsheet.pdf",
+          "recommendedBy": "Prof. Daniel Brennan"
         }
       ]
     },

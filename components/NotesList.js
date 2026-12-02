@@ -41,6 +41,11 @@ export default function renderNotesList(course) {
           <div class="listing-seller">
             <span class="tag">${typeLabel(note.type)}</span>
             ${note.posted ? `<div class="tag" style="margin-top:4px;">Just posted</div>` : ""}
+            ${
+              note.recommendedBy
+                ? `<div class="tag tag-recommended" style="margin-top:4px;">Recommended by professor</div>`
+                : ""
+            }
           </div>
           <div class="listing-detail">
             <div><b>${note.title}</b></div>
