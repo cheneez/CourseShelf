@@ -6,10 +6,6 @@ export default function renderHome(data, myPosts = [], impact = null, results = 
     <h1>Hi, ${data.user.name}</h1>
     <p class="muted">Find textbooks, notes, and study resources for your BC courses.</p>
 
-    <form class="search-form home-search" action="index.html" role="search">
-      <input class="search" type="search" name="q" aria-label="Search by course, professor, or textbook" placeholder="Search by course, professor, or textbook" required />
-    </form>
-
     <div class="side-box" style="margin:16px 0;">
       <b>Your impact</b>
       <div style="margin-top:6px;">You've helped ${userImpact.helped} students</div>

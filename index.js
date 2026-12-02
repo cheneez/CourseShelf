@@ -146,10 +146,8 @@ fetch("data.json?v=nocredits")
     function renderHomePage(results = null) {
       const live = applyPosts(structuredClone(raw));
       app.innerHTML = renderHome(live, getMyPosts(live), getImpactFor(author), results);
-      document.querySelectorAll('input[name="q"]').forEach((input) => {
-        input.value = query;
-      });
-      wireSearch(app.querySelector(".search-form"), live.courses);
+      const navSearch = document.querySelector('.navbar input[name="q"]');
+      if (navSearch) navSearch.value = query;
       document.querySelectorAll(".delete-post").forEach((button) => {
         button.addEventListener("click", async () => {
           const postId = button.getAttribute("data-post-id");
