@@ -19,9 +19,6 @@
       "professor": "Prof. Mira Yun",
       "sections": 3,
       "sectionLabel": "Prof. Mira Yun",
-      "books": 1,
-      "notes": 3,
-      "passItOn": 4,
       "materials": [
         {
           "id": "webdev3",
@@ -140,9 +137,6 @@
       "professor": "Prof. Daniel Brennan",
       "sections": 2,
       "sectionLabel": "Prof. Daniel Brennan",
-      "books": 1,
-      "notes": 1,
-      "passItOn": 6,
       "materials": [
         {
           "id": "lay5",
@@ -219,9 +213,6 @@
       "professor": "Prof. Sarah Walsh",
       "sections": 4,
       "sectionLabel": "Prof. Sarah Walsh",
-      "books": 2,
-      "notes": 1,
-      "passItOn": 9,
       "materials": [
         {
           "id": "mankiw",
@@ -299,9 +290,6 @@
       "professor": "Prof. Thomas Kelly",
       "sections": 3,
       "sectionLabel": "Prof. Thomas Kelly",
-      "books": 3,
-      "notes": 1,
-      "passItOn": 3,
       "materials": [
         {
           "id": "plato",

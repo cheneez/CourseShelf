@@ -95,7 +95,12 @@ export function applyPosts(data) {
     return {
       ...course,
       materials,
-      passItOn: (course.passItOn || 0) + coursePosts.length,
+      books: materials.length,
+      // Same rows the Pass It On tab lists: used copies (posted ones are
+      // already in material.listings) plus shared files.
+      passItOn:
+        materials.reduce((total, material) => total + material.listings.length, 0) +
+        filePosts.length,
       filePosts,
       noteItems,
       notes: noteItems.length,
