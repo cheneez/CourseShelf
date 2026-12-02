@@ -1,7 +1,7 @@
 import renderNavbar from "./components/Navbar.js";
 import renderHome from "./components/Home.js";
 import renderCourse from "./components/Course.js";
-import renderTextbook from "./components/Textbook.js";
+import renderTextbook, { wireTextbook } from "./components/Textbook.js";
 import renderPassItOn, { isFilePassItem } from "./components/PassItOn.js";
 import renderPassItOnList from "./components/PassItOnList.js";
 import renderNotesList from "./components/NotesList.js";
@@ -194,6 +194,9 @@ fetch("data.json?v=nocredits")
         app.innerHTML = book
           ? renderTextbook(course, book)
           : `<p>Textbook not found. <a href="index.html?course=${courseId}">Back to course</a></p>`;
+        if (book) {
+          wireTextbook(course, book);
+        }
         return;
       }
 
