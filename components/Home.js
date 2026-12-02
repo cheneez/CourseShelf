@@ -27,7 +27,7 @@ export default function renderHome(data, myPosts = [], impact = null, results = 
           <strong>${course.code}</strong>
           <div>${course.title}</div>
           <div class="muted">${course.professor}</div>
-          <div class="muted" style="margin-top:8px;">${course.books} required book${course.books === 1 ? "" : "s"} · ${course.notes} notes</div>
+          <div class="muted" style="margin-top:8px;">${course.books} required book${course.books === 1 ? "" : "s"} · ${course.notes} note${course.notes === 1 ? "" : "s"}</div>
         </a>`
         )
         .join("")}
