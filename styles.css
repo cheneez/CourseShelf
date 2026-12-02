@@ -47,8 +47,23 @@ body {
   white-space: nowrap;
 }
 
+.search-form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.home-search {
+  margin-top: 16px;
+}
+
+.home-search .search {
+  border: 1px solid var(--line);
+}
+
 .search {
   flex: 1;
+  min-width: 0;
   border: none;
   border-radius: 999px;
   padding: 10px 16px;

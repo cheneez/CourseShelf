@@ -1,18 +1,30 @@
-export default function renderHome(data, myPosts = [], impact = null) {
+export default function renderHome(data, myPosts = [], impact = null, results = null) {
   const userImpact = impact || { helped: 4 };
+  const courses = results || data.courses;
 
   return `
     <h1>Hi, ${data.user.name}</h1>
     <p class="muted">Find textbooks, notes, and study resources for your BC courses.</p>
+
+    <form class="search-form home-search" action="index.html" role="search">
+      <input class="search" type="search" name="q" aria-label="Search by course, professor, or textbook" placeholder="Search by course, professor, or textbook" required />
+    </form>
 
     <div class="side-box" style="margin:16px 0;">
       <b>Your impact</b>
       <div style="margin-top:6px;">You've helped ${userImpact.helped} students</div>
     </div>
 
-    <h2 class="section-title">Your courses · ${data.term}</h2>
+    <h2 class="section-title">${results ? "Search results" : `Your courses · ${data.term}`}</h2>
+    ${
+      results
+        ? `<p class="muted">${
+            courses.length === 0 ? "No matches." : `${courses.length} courses found.`
+          } <a href="index.html">Clear search</a></p>`
+        : ""
+    }
     <div class="course-grid">
-      ${data.courses
+      ${courses
         .map(
           (course) => `
         <a class="course-card" href="index.html?course=${course.id}">
