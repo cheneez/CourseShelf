@@ -15,8 +15,14 @@ function renderMaterial(material) {
           </div>
           <div class="option-box">
             <b>Used from BC students</b>
-            <div>${material.used.listings} listings</div>
-            <div class="muted">from ${material.used.from}</div>
+            <div>${material.used.listings} listing${
+              material.used.listings === 1 ? "" : "s"
+            }</div>
+            <div class="muted">${
+              material.used.listings > 0
+                ? `from ${material.used.from}`
+                : "None posted yet"
+            }</div>
           </div>
           <div class="option-box">
             <b>Bookstore</b>

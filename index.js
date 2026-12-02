@@ -14,14 +14,28 @@ import {
   savePost,
 } from "./components/posts.js";
 import { saveFile, deleteFile } from "./components/fileStore.js";
-import { getImpactFor } from "./components/impacts.js";
+import { addHelped, getImpactFor } from "./components/impacts.js";
 import searchCourses, { wireSearch } from "./components/search.js";
+import {
+  clearNotificationsForItem,
+  clearNotificationsForPost,
+  dismissNotification,
+  getNotifications,
+  getWaitingCount,
+  hasRequestedNotify,
+  notifyWaitersForPost,
+  requestNotify,
+} from "./components/waitlist.js";
 
 function showPassItOn(app, data, selection = {}) {
   const course = data.courses.find((item) => item.id === selection.courseId);
   const author = `${data.user.name} ${data.user.classYear || "'27"}`;
   const impact = getImpactFor(author);
-  app.innerHTML = renderPassItOn(course, data, selection, impact);
+  const baseWaiting = data.passItOn?.waitingStudents || 5;
+  const waiting = selection.itemId
+    ? getWaitingCount(selection.itemId, baseWaiting)
+    : null;
+  app.innerHTML = renderPassItOn(course, data, selection, impact, waiting);
 
   const courseSelect = document.querySelector("#pio-course");
   const itemSelect = document.querySelector("#pio-item");
@@ -117,16 +131,28 @@ function showPassItOn(app, data, selection = {}) {
         createdAt: new Date().toISOString(),
       });
 
-      if (isFilePassItem(itemId)) {
-        window.location.href = `index.html?course=${courseId}&note=${postId}`;
-      } else {
-        window.location.href = `index.html?course=${courseId}&tab=passiton&posted=1`;
+      if (!isFilePassItem(itemId)) {
+        const material = course?.materials?.find((item) => item.id === itemId);
+        const waitingBefore = getWaitingCount(itemId, baseWaiting);
+        notifyWaitersForPost({
+          postId,
+          itemId,
+          bookTitle: material?.title || "Textbook",
+          courseId,
+          courseCode: course?.code || "",
+          baseCount: baseWaiting,
+        });
+        addHelped(author, Math.max(1, waitingBefore));
+        window.location.href = `index.html?posted=1`;
+        return;
       }
+
+      window.location.href = `index.html?course=${courseId}&note=${postId}`;
     });
   }
 }
 
-fetch("data.json?v=nocredits")
+fetch("data.json?v=notify4")
   .then((response) => response.json())
   .then((raw) => {
     const data = applyPosts(structuredClone(raw));
@@ -145,13 +171,26 @@ fetch("data.json?v=nocredits")
 
     function renderHomePage(results = null) {
       const live = applyPosts(structuredClone(raw));
-      app.innerHTML = renderHome(live, getMyPosts(live), getImpactFor(author), results);
+      app.innerHTML = renderHome(
+        live,
+        getMyPosts(live),
+        getImpactFor(author),
+        results,
+        getNotifications()
+      );
       const navSearch = document.querySelector('.navbar input[name="q"]');
       if (navSearch) navSearch.value = query;
       document.querySelectorAll(".delete-post").forEach((button) => {
         button.addEventListener("click", async () => {
           const postId = button.getAttribute("data-post-id");
+          const removed = getMyPosts(applyPosts(structuredClone(raw))).find(
+            (post) => post.id === postId
+          );
           deletePost(postId);
+          clearNotificationsForPost(postId);
+          if (removed?.itemId) {
+            clearNotificationsForItem(removed.itemId);
+          }
           try {
             await deleteFile(postId);
           } catch (error) {
@@ -160,6 +199,26 @@ fetch("data.json?v=nocredits")
           renderHomePage(results);
         });
       });
+      document.querySelectorAll(".dismiss-notification").forEach((button) => {
+        button.addEventListener("click", () => {
+          dismissNotification(button.getAttribute("data-notification-id"));
+          renderHomePage(results);
+        });
+      });
+    }
+
+    function showTextbook(course, book) {
+      const baseWaiting = data.passItOn?.waitingStudents || 5;
+      const waiting = getWaitingCount(book.id, baseWaiting);
+      const notified = hasRequestedNotify(book.id);
+      app.innerHTML = renderTextbook(course, book, { waiting, notified });
+      const notifyBtn = document.querySelector(".notify-btn");
+      if (notifyBtn && !notified) {
+        notifyBtn.addEventListener("click", () => {
+          requestNotify(book.id, baseWaiting);
+          showTextbook(course, book);
+        });
+      }
     }
 
     if (page === "passiton") {
@@ -191,9 +250,11 @@ fetch("data.json?v=nocredits")
 
       if (bookId) {
         const book = (course.materials || []).find((item) => item.id === bookId);
-        app.innerHTML = book
-          ? renderTextbook(course, book)
-          : `<p>Textbook not found. <a href="index.html?course=${courseId}">Back to course</a></p>`;
+        if (!book) {
+          app.innerHTML = `<p>Textbook not found. <a href="index.html?course=${courseId}">Back to course</a></p>`;
+          return;
+        }
+        showTextbook(course, book);
         return;
       }
 

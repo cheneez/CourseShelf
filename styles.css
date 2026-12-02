@@ -420,6 +420,32 @@ h1 {
   text-align: center;
 }
 
+.notify-btn:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.home-notifications {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.home-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.home-notification-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .get-row {
   display: flex;
   align-items: center;

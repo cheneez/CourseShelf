@@ -316,22 +316,10 @@
             "full": "O'Neill Library, Course Reserves desk \u00b7 2-hour loan \u00b7 1 of 2 available"
           },
           "used": {
-            "listings": 2,
-            "from": "Free"
+            "listings": 0,
+            "from": "\u2014"
           },
-          "listings": [
-            {
-              "seller": "Jamie Park '26",
-              "price": "Free",
-              "detail": "Good condition \u00b7 Pickup: Stokes Hall",
-              "primary": true
-            },
-            {
-              "seller": "Cameron Lee '27",
-              "price": "$6",
-              "detail": "Light notes in margins \u00b7 Pickup: O'Neill Library lobby"
-            }
-          ],
+          "listings": [],
           "bookstore": {
             "new": "$14 new",
             "rental": "$8 rental",
