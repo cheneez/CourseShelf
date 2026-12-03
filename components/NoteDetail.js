@@ -128,11 +128,37 @@ export default function renderNoteDetail(course, note) {
         </div>
       </div>
       <aside class="side-box">
-        <b>About this post</b>
-        <div style="margin-top:10px;">${typeLabel(note.type)}</div>
-        <div class="muted" style="margin-top:8px;">Shared for ${course.code}. Not an exam, quiz, or graded homework solution.</div>
+        <b>Comments &amp; corrections</b>
+        ${showComments(note)}
       </aside>
     </div>`;
+}
+
+// Builds the HTML for the comments list in the right column
+function showComments(note) {
+  const comments = note.comments || [];
+
+  if (comments.length === 0) {
+    return `<div class="muted" style="margin-top:10px;">No comments yet.</div>`;
+  }
+
+  let html = "";
+  for (const comment of comments) {
+    let label = "Comment";
+    let cssClass = "comment";
+    if (comment.type === "correction") {
+      label = "Correction";
+      cssClass = "comment comment-correction";
+    }
+
+    html += `
+      <div class="${cssClass}">
+        <div class="comment-label">${label}</div>
+        <div>${escapeXml(comment.text)}</div>
+        <div class="muted small">${escapeXml(comment.author)}</div>
+      </div>`;
+  }
+  return html;
 }
 
 function showFallbackPreview(note) {
