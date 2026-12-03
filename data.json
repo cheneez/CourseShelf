@@ -90,6 +90,23 @@
           "viewerNotes": "Covers selecting elements, changing content safely with textContent, and basic DOM methods from lecture week 6.",
           "preview": "1. Selecting elements\ngetElementById() returns one element; querySelectorAll() returns a NodeList\u2026\n\n2. Changing content\nUse textContent instead of innerHTML for user input (XSS)\u2026\n\n3. DOM manipulation methods\nappendChild, removeChild, and classList are the everyday tools\u2026",
           "fileName": "week6-dom-notes.pdf",
+          "comments": [
+            {
+              "author": "Priya Shah '27",
+              "type": "comment",
+              "text": "These saved me before the DOM quiz. The textContent vs innerHTML part is super clear."
+            },
+            {
+              "author": "Marcus Lee '26",
+              "type": "correction",
+              "text": "Small fix: querySelectorAll returns a static NodeList, not a live one. getElementsByClassName is the live one."
+            },
+            {
+              "author": "Dana Ortiz '27",
+              "type": "comment",
+              "text": "Would love an example for classList.toggle too."
+            }
+          ],
           "recommendedBy": "Prof. Mira Yun"
         },
         {
@@ -108,7 +125,19 @@
           "helpful": 28,
           "viewerNotes": "Checklist of HTML/CSS/JS topics that showed up on last year\u2019s final. Not an answer key.",
           "preview": "HTML forms & validation\nCSS flexbox & grid\nFetch + JSON\nSPA routing with query params\nAccessibility basics",
-          "fileName": "csci2254-final-study-guide.pdf"
+          "fileName": "csci2254-final-study-guide.pdf",
+          "comments": [
+            {
+              "author": "Chris Nguyen '27",
+              "type": "comment",
+              "text": "Good checklist. I used it to plan my review days."
+            },
+            {
+              "author": "Leah Kim '26",
+              "type": "correction",
+              "text": "Fetch + JSON is listed twice in the second page of the PDF."
+            }
+          ]
         },
         {
           "id": "note-week3",
@@ -125,7 +154,24 @@
           "helpful": 19,
           "viewerNotes": "Flexbox vs grid decision guide from class examples.",
           "preview": "Flexbox is one-dimensional. Grid is two-dimensional.\nUse gap instead of margins between items when possible\u2026",
-          "fileName": "week3-css-layout.pdf"
+          "fileName": "week3-css-layout.pdf",
+          "comments": [
+            {
+              "author": "Omar Haddad '27",
+              "type": "comment",
+              "text": "The flexbox vs grid rule of thumb is really helpful."
+            },
+            {
+              "author": "Tess Murray '27",
+              "type": "correction",
+              "text": "gap works in flexbox too now, so the margin note is a little out of date."
+            },
+            {
+              "author": "Ben Alvarez '26",
+              "type": "comment",
+              "text": "Thanks for sharing!"
+            }
+          ]
         }
       ]
     },
@@ -202,6 +248,18 @@
           "viewerNotes": "Short summary of eigenvalue/eigenvector steps from weeks 8\u20139.",
           "preview": "Det(A \u2212 \u03bbI) = 0 to find eigenvalues.\nThen solve (A \u2212 \u03bbI)x = 0 for eigenvectors\u2026",
           "fileName": "eigen-cheatsheet.pdf",
+          "comments": [
+            {
+              "author": "Nina Patel '27",
+              "type": "comment",
+              "text": "Short and to the point. Great for a quick review."
+            },
+            {
+              "author": "Sean Doyle '26",
+              "type": "correction",
+              "text": "In step 2 it should be (A - lambda I)x = 0 with x not equal to the zero vector."
+            }
+          ],
           "recommendedBy": "Prof. Daniel Brennan"
         }
       ]
@@ -279,7 +337,24 @@
           "helpful": 20,
           "viewerNotes": "Graphs + shift factors for midterm 1.",
           "preview": "Demand shifters: income, tastes, prices of related goods\u2026\nSupply shifters: input costs, technology\u2026",
-          "fileName": "econ-supply-demand.pdf"
+          "fileName": "econ-supply-demand.pdf",
+          "comments": [
+            {
+              "author": "Grace Liu '27",
+              "type": "comment",
+              "text": "The shift factors table is exactly what I needed for midterm 1."
+            },
+            {
+              "author": "Henry Cole '26",
+              "type": "correction",
+              "text": "Page 2 graph: the new equilibrium price should be higher, not lower, when demand shifts right."
+            },
+            {
+              "author": "Ava Russo '27",
+              "type": "comment",
+              "text": "Can you add the elasticity part too?"
+            }
+          ]
         }
       ]
     },
@@ -339,7 +414,19 @@
           "helpful": 10,
           "viewerNotes": "Key arguments from Apology for the weekly response paper.",
           "preview": "Socratic wisdom: knowing that he does not know.\nThe unexamined life\u2026",
-          "fileName": "apology-notes.pdf"
+          "fileName": "apology-notes.pdf",
+          "comments": [
+            {
+              "author": "Luca Bianchi '27",
+              "type": "comment",
+              "text": "Helped a lot with the response paper outline."
+            },
+            {
+              "author": "Maya Singh '26",
+              "type": "correction",
+              "text": "The quote about the unexamined life is from section 38a, not 28a."
+            }
+          ]
         }
       ]
     }
