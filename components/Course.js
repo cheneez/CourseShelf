@@ -1,3 +1,5 @@
+import { getSuggestionsFor, saveSuggestion } from "./suggestions.js";
+
 function renderMaterial(material) {
   return `
     <div class="material-card">
@@ -83,7 +85,16 @@ export default function renderCourse(course, data) {
             </div>`
             )
             .join("")}
-          <button class="btn btn-outline" type="button">Suggest a resource</button>
+          ${getSuggestionsFor(course.id)
+            .map(
+              (item) => `
+            <div class="resource">
+              <div>${item.title}</div>
+              <span class="tag tag-pending">${item.status}</span>
+            </div>`
+            )
+            .join("")}
+          <button class="btn btn-outline" type="button" id="suggest-btn">Suggest a resource</button>
         </div>
         <div class="side-box dashed">
           <b>Sharing rules</b>
@@ -91,4 +102,20 @@ export default function renderCourse(course, data) {
         </div>
       </aside>
     </div>`;
+}
+
+export function wireCourse(course) {
+  const suggestBtn = document.querySelector("#suggest-btn");
+
+  if (suggestBtn) {
+    suggestBtn.addEventListener("click", () => {
+      const title = prompt("What resource should we add for this course?");
+      if (title === null || !title.trim()) {
+        return;
+      }
+
+      saveSuggestion(course.id, title.trim());
+      window.location.reload();
+    });
+  }
 }

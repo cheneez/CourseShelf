@@ -1,3 +1,5 @@
+import { isFlagged } from "./flags.js";
+
 function typeLabel(type) {
   if (type === "study-guide") {
     return "Study guide";
@@ -41,6 +43,11 @@ export default function renderNotesList(course) {
           <div class="listing-seller">
             <span class="tag">${typeLabel(note.type)}</span>
             ${note.posted ? `<div class="tag" style="margin-top:4px;">Just posted</div>` : ""}
+            ${
+              note.recommendedBy
+                ? `<div class="tag tag-recommended" style="margin-top:4px;">Recommended by professor</div>`
+                : ""
+            }
           </div>
           <div class="listing-detail">
             <div><b>${note.title}</b></div>
@@ -48,6 +55,16 @@ export default function renderNotesList(course) {
             ${
               note.viewerNotes
                 ? `<div class="muted" style="margin-top:4px;">${note.viewerNotes}</div>`
+                : ""
+            }
+            ${
+              note.rating
+                ? `<div class="note-stars-sm">★ ${note.rating} <span class="muted">· ${note.ratingsCount || 0} ratings · ${note.helpful || 0} found helpful</span></div>`
+                : `<div class="muted" style="margin-top:4px;">Not rated yet</div>`
+            }
+            ${
+              isFlagged(note.id)
+                ? `<div class="note-flagged-sm">An error has been reported</div>`
                 : ""
             }
           </div>
