@@ -1,4 +1,5 @@
 import { getPassItOnItemLabel } from "./PassItOn.js";
+import { renderCourseShell } from "./CourseHeader.js";
 
 export default function renderPassItOnList(course, data) {
   const rows = [];
@@ -27,34 +28,26 @@ export default function renderPassItOnList(course, data) {
     });
   });
 
-  return `
-    <div class="breadcrumb muted">
-      <a href="index.html">Home</a> ›
-      <a href="index.html?course=${course.id}">${course.code}</a> › Pass It On
-    </div>
-
-    ${
-      posted
-        ? `<div class="side-box" style="margin-bottom:14px; border-color: var(--gold);">
+  const banner = posted
+    ? `<div class="side-box" style="margin-bottom:14px; border-color: var(--gold);">
             <b>Posted!</b> Your item is listed below.
           </div>`
-        : ""
-    }
+    : "";
 
-    <div class="course-header">
+  const header = renderCourseShell(course, {
+    active: "passiton",
+    trail: "Pass It On",
+    banner: banner,
+    headerHtml: `
       <div>
         <h1>Pass It On · ${course.code}</h1>
         <p class="muted">Used copies, notes, and lend/sell offers from BC students.</p>
       </div>
-      <a class="btn btn-dark" href="index.html?page=passiton&course=${course.id}">+ Post an item</a>
-    </div>
+      <a class="btn btn-dark" href="index.html?page=passiton&course=${course.id}">+ Post an item</a>`,
+  });
 
-    <div class="tabs" role="tablist">
-      <a class="tab" href="index.html?course=${course.id}">Required Materials</a>
-      <span class="tab on">Pass It On (${course.passItOn})</span>
-      <a class="tab" href="index.html?course=${course.id}&tab=notes">Notes (${course.notes})</a>
-      <a class="tab" href="https://canvas.bc.edu" target="_blank" rel="noopener">Canvas Discussion ↗</a>
-    </div>
+  return `
+    ${header}
 
     <div class="listings-box">
       <b>${rows.length} listing${rows.length === 1 ? "" : "s"}</b>

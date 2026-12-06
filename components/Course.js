@@ -1,4 +1,5 @@
 import { getSuggestionsFor, saveSuggestion } from "./suggestions.js";
+import { renderCourseShell } from "./CourseHeader.js";
 
 function renderMaterial(material) {
   return `
@@ -44,12 +45,9 @@ export default function renderCourse(course, data) {
     renderMaterial({ ...material, courseId: course.id })
   );
 
-  return `
-    <div class="breadcrumb muted">
-      <a href="index.html">Home</a> › ${course.department} › ${course.code}
-    </div>
-
-    <div class="course-header">
+  const header = renderCourseShell(course, {
+    active: "materials",
+    headerHtml: `
       <div>
         <h1>${course.code} ${course.title}</h1>
         <div class="muted">${course.professor} · ${data.term} · ${course.sections} sections</div>
@@ -59,15 +57,11 @@ export default function renderCourse(course, data) {
         <select>
           <option>${course.sectionLabel}</option>
         </select>
-      </label>
-    </div>
+      </label>`,
+  });
 
-    <div class="tabs" role="tablist">
-      <span class="tab on">Required Materials</span>
-      <a class="tab" href="index.html?course=${course.id}&tab=passiton">Pass It On (${course.passItOn})</a>
-      <a class="tab" href="index.html?course=${course.id}&tab=notes">Notes (${course.notes})</a>
-      <a class="tab" href="https://canvas.bc.edu" target="_blank" rel="noopener">Canvas Discussion ↗</a>
-    </div>
+  return `
+    ${header}
 
     <div class="course-layout">
       <div class="course-main">

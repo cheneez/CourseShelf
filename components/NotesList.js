@@ -1,4 +1,5 @@
 import { isFlagged } from "./flags.js";
+import { renderCourseShell } from "./CourseHeader.js";
 
 function typeLabel(type) {
   if (type === "study-guide") {
@@ -10,26 +11,19 @@ function typeLabel(type) {
 export default function renderNotesList(course) {
   const notes = course.noteItems || [];
 
-  return `
-    <div class="breadcrumb muted">
-      <a href="index.html">Home</a> ›
-      <a href="index.html?course=${course.id}">${course.code}</a> › Notes
-    </div>
-
-    <div class="course-header">
+  const header = renderCourseShell(course, {
+    active: "notes",
+    trail: "Notes",
+    headerHtml: `
       <div>
         <h1>Notes · ${course.code}</h1>
         <p class="muted">Lecture notes and study guides shared by BC students.</p>
       </div>
-      <a class="btn btn-dark" href="index.html?page=passiton&course=${course.id}">+ Share notes</a>
-    </div>
+      <a class="btn btn-dark" href="index.html?page=passiton&course=${course.id}">+ Share notes</a>`,
+  });
 
-    <div class="tabs" role="tablist">
-      <a class="tab" href="index.html?course=${course.id}">Required Materials</a>
-      <a class="tab" href="index.html?course=${course.id}&tab=passiton">Pass It On (${course.passItOn})</a>
-      <span class="tab on">Notes (${course.notes})</span>
-      <a class="tab" href="https://canvas.bc.edu" target="_blank" rel="noopener">Canvas Discussion ↗</a>
-    </div>
+  return `
+    ${header}
 
     <div class="listings-box">
       <b>${notes.length} note${notes.length === 1 ? "" : "s"}</b>
