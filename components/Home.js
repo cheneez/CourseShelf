@@ -7,6 +7,8 @@ export default function renderHome(
 ) {
   const userImpact = impact || { helped: 4 };
   const courses = results || data.courses;
+  // How many students need books (number comes from data.json)
+  const waitingCount = data.passItOn?.waitingStudents || 5;
 
   return `
     <h1>Hi, ${data.user.name}</h1>
@@ -45,6 +47,14 @@ export default function renderHome(
             </div>`
           : ""
       }
+    </div>
+
+    <div class="reminder-card">
+      <div>
+        <b>Finals are over!</b>
+        ${waitingCount} students need books you used last semester.
+      </div>
+      <a class="btn btn-dark" href="index.html?page=passiton">List my books</a>
     </div>
 
     <h2 class="section-title">${results ? "Search results" : `Your courses · ${data.term}`}</h2>
